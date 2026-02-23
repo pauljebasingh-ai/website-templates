@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <section class="hero">
+            <h1>Welcome to Our Website</h1>
+            <p>Your journey starts here</p>
+        </section>
+    </header>
+    <main>
+        <section class="features">
+            <h2>Features</h2>
+            <ul>
+                <li>Feature 1: Dynamic Content Loading</li>
+                <li>Feature 2: Responsive Design</li>
+                <li>Feature 3: User-Friendly Navigation</li>
+            </ul>
+        </section>
+        <section class="statistics">
+            <h2>Statistics</h2>
+            <p>Total Users: <span id="userCount">0</span></p>
+            <p>Satisfaction Rate: <span id="satisfactionRate">0%</span></p>
+        </section>
+        <section class="testimonials">
+            <h2>Testimonials</h2>
+            <blockquote>
+                <p>"This is the best service I have ever used!" - A Happy Customer</p>
+            </blockquote>
+        </section>
+    </main>
+    <script>
+        // Fetch data from data.json and update the statistics section
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('userCount').innerText = data.totalUsers;
+                document.getElementById('satisfactionRate').innerText = data.satisfactionRate;
+            })
+            .catch(error => console.error('Error loading data:', error));
+    </script>
+</body>
+</html>
